@@ -24,9 +24,8 @@ cd "${app_dir}"
 
 # Calling the interpreter inside the existing environment avoids relying on
 # interactive shell initialization for `conda activate` in a batch job.
-source /software/system/miniforge3/miniforge3-26.7.2-0/etc/profile.d/conda.sh
 
-conda activate /groups/burga/bioinfo/tianhua.liao/conda
+export PATH="/groups/burga/bioinfo/tianhua.liao/conda/bin:${PATH}"
 
 /groups/burga/bioinfo/tianhua.liao/conda/bin/python -m streamlit run "${app_file}" \
   --server.port "${port}" \

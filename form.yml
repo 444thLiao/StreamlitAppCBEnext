@@ -40,7 +40,7 @@ attributes:
       can run for up to 14 days.
     value: "4"
     options:
-                
+      - ["<%= h %>", "<%= h %>"]
 # CBE.next uses Slurm. As in the IT example, omit bc_num_slots (node count)
 # and bc_email_on_started (email notifications are not configured there).
 form:

@@ -31,6 +31,6 @@ script:
     - "--ntasks"
     - "1"
     - "--mem"
-    - "<%= mem_gb %>G"
+    - "<%= ram %>G"
     - "--cpus-per-task"
     - "<%= cores.blank? ? 1 : cores.to_i %>"
