@@ -15,7 +15,7 @@ attributes:
   partition:
     widget: "select"
     label: "Partition"
-    help: "Slurm partition to submit the job to. Sessions on GPU (g) get one GPU of the type chosen below. Sessions on high memory (m) need at least 200 GB memory."
+    help: "Currently, only the CPU (c) partition is available."
     options:
       - ["CPU (c)", "c"]
   cores:
@@ -27,7 +27,7 @@ attributes:
   ram:
     widget: "select"
     label: "Memory (GB)"
-    help: "Amount of memory to request, in GB. The high memory (m) partition offers 200 GB to 1000 GB; the other partitions up to 128 GB."
+    help: "Amount of memory to request, in GB."
     options:
       - ["4 GB", "4", data-only-partition: "c,g"]
       - ["8 GB", "8", data-only-partition: "c,g"]
@@ -38,9 +38,10 @@ attributes:
       OnDemand sessions can run for at most 12 hours, on every partition.
       For longer work, submit a batch job with `sbatch` from a login node: batch jobs
       can run for up to 14 days.
-    value: "4"
-    options:
-      - ["<%= h %>", "<%= h %>"]
+    value: 4
+    min: 1
+    max: 12
+    step: 1
 # CBE.next uses Slurm. As in the IT example, omit bc_num_slots (node count)
 # and bc_email_on_started (email notifications are not configured there).
 form:
